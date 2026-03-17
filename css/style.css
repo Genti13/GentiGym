@@ -1,0 +1,123 @@
+:root {
+    --azul-detalle: #112240;
+    --blanco: #e6f1ff;
+    --carbon: #111111;
+    --azul-noche: #1a2a6c;
+    --azul-brillante: #0052d4;
+    --carbon-negro: #111111;
+}
+
+body {
+    background-color: var(--carbon-negro);
+    /* Textura de Fibra de Carbono en CSS */
+    background-image:
+        linear-gradient(45deg, #000 25%, transparent 25%),
+        linear-gradient(-45deg, #000 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #000 75%),
+        linear-gradient(-45deg, transparent 75%, #000 75%);
+    background-size: 4px 4px;
+    color: var(--blanco);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    border-left: 4px solid var(--azul-brillante);
+    padding-left: 10px;
+    margin: 20px 0;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Menú Mobile Friendly */
+.menu {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: var(--azul-noche);
+    border: 1px solid #333;
+    color: var(--blanco);
+    padding: 15px 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tab-btn.active {
+    background: var(--azul-brillante);
+    border-color: var(--azul-brillante);
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+}
+
+/* Contenedor de Tabla con Scroll para Mobile */
+.table-container {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #222;
+    border-radius: 8px;
+    overflow-x: auto;
+    /* Permite scroll horizontal si la tabla es ancha */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 400px;
+    /* Evita que se colapsen las columnas en pantallas muy chicas */
+}
+
+th {
+    background-color: var(--azul-detalle);
+    color: var(--azul-brillante);
+    text-align: left;
+    padding: 12px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #222;
+    font-size: 0.9rem;
+}
+
+.comentario {
+    font-style: italic;
+    color: #8892b0;
+    font-size: 0.8rem;
+}
+
+/* Animación suave al cambiar de día */
+#content {
+    animation: fadeIn 0.3s ease-in;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
